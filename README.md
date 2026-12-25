@@ -1,4 +1,4 @@
-# WikiAvailabilityMonitor
+# WikiAliveCheck
 
 A lightweight Python utility for monitoring HTTPS availability and connection latency of Russian Wikipedia (`ru.wikipedia.org`).
 
