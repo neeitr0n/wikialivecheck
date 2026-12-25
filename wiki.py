@@ -7,10 +7,10 @@ from datetime import datetime, timezone
 
 # Settings
 TARGET_HOST = "ru.wikipedia.org"
-CONTROL_HOST = "ya.ru"  # Website of big russian tech-corpo, which website is always alive
+CONTROL_HOST = "ya.ru"  # Website of tech company whose website is usually available
 PORT = 443
 TIMEOUT = 3
-INTERVAL = 1  # Checkout every 1 second
+INTERVAL = 1  # Check every 1 second
 LOG_FILE = "wiki_monitor.csv"
 USER_AGENT = "WikiAvailabilityMonitor/1.0 (https://github.com/neeitr0n/wikialivecheck)"
 
@@ -57,7 +57,7 @@ def check_https(host: str) -> dict:
         elapsed_ms = round((time.perf_counter() - start_time) * 1000, 2)
         return {
             "ok": False,
-            "status": "Connection Reset (connection drop by TSPU)",
+            "status": "Connection Reset (probably connection drop by DPI / TSPU)",
             "latency_ms": elapsed_ms,
         }
 
